@@ -163,6 +163,7 @@ Plan any course day by day until your exam, with any decks you have now or add l
 - **🧠 Concept check:** 20 questions in each D550 deck (100 in all) that test whether you understand a concept rather than recall a term, like OA Attempt 2. Each is one of four styles: scenario → concept, best of two close answers, change one fact, or which is NOT / EXCEPT. They lean toward the OA weak spots and add the **IMA Statement of Ethical Professional Practice**, a coverage gap in the Ch. 3, 4 and 8 slides. Drill them from the coaching-report box.
 - **⚡ WGU tricky:** this tag marks answers WGU keyed against first instinct (from your passed Pre-Assessment, Attempt 2). The explanations teach WGU's answer and add a short "Textbook vs. current law" note where the real rule differs.
 - **Exam simulation:** now **35 questions in 60 minutes**, like the D550 OA. In a deck with a blueprint, topics are weighted like the OA: Code of Conduct and Ethical Practice 60% (Ch. 3 at 30% and Ch. 4 at 30%), Legal Liabilities 40% (Ch. 8). A topic with too few questions passes its seats to the others.
+- **Renaming a deck:** put its old title in the deck's `aliases` list (for example `"aliases": ["D550 Ethics for Accountants: Practice Exam 2 (60 Questions)"]`). **Update here** and saved study plans still find the deck, and your progress carries over under the new name.
 - **For deck makers:** add `focus` (`[{tag, label, status, history}]`), `blueprint` (`{topic: weight}`), and `report` (`{title, lines}`) to the `deck` object, and tag the questions to match.
 
 ## Study modes

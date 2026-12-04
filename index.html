@@ -210,7 +210,7 @@ const BRAND = {
   byline: "by AnalyticsByShanikwa",
   url: "https://analyticsbyshanikwa.com",
   support: "hello@analyticsbyshanikwa.com",
-  version: "1.6.4",
+  version: "1.6.5",
   // Wording that changes per edition
   examLabel: "Timed exam",
   // Exam simulation: a second timed option shaped like the real test (remove this line to hide it)
@@ -367,6 +367,7 @@ function cleanStudyMeta(meta) {
   if (Array.isArray(meta.focus)) out.focus = meta.focus.filter(f => f && f.tag && f.label).slice(0, 12).map(f => ({tag: String(f.tag), label: String(f.label), status: String(f.status || ""), history: String(f.history || "")}));
   if (meta.blueprint && typeof meta.blueprint === "object") { const b = {}; Object.entries(meta.blueprint).forEach(([k, v]) => { if (+v > 0) b[String(k)] = +v; }); if (Object.keys(b).length) out.blueprint = b; }
   if (meta.report && typeof meta.report === "object") out.report = {title: String(meta.report.title || "Coaching report"), lines: (meta.report.lines || []).map(String).slice(0, 8)};
+  if (Array.isArray(meta.aliases)) { const a = meta.aliases.map(x => String(x).trim()).filter(Boolean).slice(0, 10); if (a.length) out.aliases = a; }   // earlier titles, so a renamed deck still updates in place
   return out;
 }
 function parseJSONDeck(obj, fallbackTitle) {
@@ -447,7 +448,7 @@ function parseAny(text, filename = "") {
   return parseTextDeck(t, base);
 }
 function deckToJSON(d) {
-  return JSON.stringify({format: "studyquiz/v1", deck: {title: d.title, course: d.course, description: d.description, sources: d.sources, ...(d.focus ? {focus: d.focus} : {}), ...(d.blueprint ? {blueprint: d.blueprint} : {}), ...(d.report ? {report: d.report} : {})},
+  return JSON.stringify({format: "studyquiz/v1", deck: {title: d.title, course: d.course, description: d.description, sources: d.sources, ...(d.focus ? {focus: d.focus} : {}), ...(d.blueprint ? {blueprint: d.blueprint} : {}), ...(d.report ? {report: d.report} : {}), ...(d.aliases ? {aliases: d.aliases} : {})},
     questions: d.questions.map(q => { const o = {id: q.id, topic: q.topic, prompt: q.prompt, options: q.options}; if (q.answer.length > 1) o.answers = q.answer; else o.answer = q.answer[0];
       o.explanation = q.explanation; o.sources = q.sources; if (q.hint) o.hint = q.hint; if (q.tags?.length) o.tags = q.tags; return o; })}, null, 2);
 }
@@ -914,12 +915,13 @@ Topic: Tax ethics"></textarea></div>
   </details>
   <p class="help">Want to keep PDFs, videos, or images for offline studying? Add them in the <a href="#" data-act="nav" data-view="library">Library</a>.</p>`;
 }
-// When an incoming deck has the same title as one already saved, offer to update that deck in place.
+// When an incoming deck has the same title (or one of its earlier titles, listed in `aliases`) as a saved deck, offer to update that deck in place.
+const sameDeck = (incoming, saved) => saved.title === incoming.title || (incoming.aliases || []).includes(saved.title);
 // Keeping the saved deck's id keeps all progress (progress is stored per deck id and question id).
 async function reuseExisting(decks) {
-  const pairs = decks.map(d => [d, S.decks.find(x => x.title === d.title)]).filter(([, x]) => x);
+  const pairs = decks.map(d => [d, S.decks.find(x => sameDeck(d, x))]).filter(([, x]) => x);
   if (!pairs.length) return true;
-  const names = pairs.map(([d]) => `“${esc(d.title)}”`).join(", ");
+  const names = pairs.map(([d, x]) => `“${esc(x.title)}”${x.title !== d.title ? ` (now “${esc(d.title)}”)` : ""}`).join(", ");
   const ok = await confirmBox("Update your deck?", `You already have ${names}. Replace it with this version? Your progress and stats are kept.`, "Update deck");
   if (!ok) return false;
   for (const [d, x] of pairs) { d.id = x.id; if (x.created) d.created = x.created; }
@@ -989,7 +991,7 @@ function deckLinksCard() {
   const bi = S.builtIn || [], mine = BRAND.deviceDeckLinks !== false;
   if (BRAND.builtInLinks && !S.builtIn) builtInDecks().then(x => { if (x.length && S.view === "import") render(); });
   if (!mine && !bi.length) return "";
-  const ready = bi.length ? `${mine ? `<h3 style="margin:16px 0 8px">Ready-made decks</h3>` : ""}<div class="dllist">${bi.map((d, i) => { const have = S.decks.some(x => x.title === d.title);
+  const ready = bi.length ? `${mine ? `<h3 style="margin:16px 0 8px">Ready-made decks</h3>` : ""}<div class="dllist">${bi.map((d, i) => { const have = S.decks.some(x => sameDeck(d, x));
       return `<div class="dlrow"><div class="dltxt"><strong>${esc(d.title)}</strong><span class="muted">${d.questions.length} questions${have ? " · on this device" : ""}</span></div>
       <div class="row"><button class="btn sm" data-act="bi-link" data-i="${i}">📋 Copy link</button>${navigator.share ? `<button class="btn sm" data-act="bi-share" data-i="${i}">📤 Share</button>` : ""}<button class="btn sm primary" data-act="bi-add" data-i="${i}">${have ? "Update here" : "Add here"}</button></div></div>`; }).join("")}</div>` : "";
   if (!mine) return `<div class="card" style="margin-top:14px"><h2 style="margin-top:0">📚 Ready-made decks</h2>

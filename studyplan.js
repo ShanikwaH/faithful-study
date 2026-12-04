@@ -20,7 +20,7 @@
   BACKUP_KV.push("studyplans");
   document.addEventListener("app-restored", () => { SP.loaded = false; });
   const plan = () => SP.plans.find(p => p.id === SP.active) || null;
-  const deckByTitle = t => S.decks.find(d => d.title === t) || S.decks.find(d => d.title.toLowerCase() === String(t || "").toLowerCase());
+  const deckByTitle = t => S.decks.find(d => d.title === t) || S.decks.find(d => d.title.toLowerCase() === String(t || "").toLowerCase()) || S.decks.find(d => (d.aliases || []).includes(t));   // plans made before a deck was renamed
 
   /* ---------- building a schedule ---------- */
   function studyDates(startISO, examISO, days) {

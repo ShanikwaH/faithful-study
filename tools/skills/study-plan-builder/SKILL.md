@@ -33,13 +33,13 @@ Turns "I have this course and my exam is on X" into a dated plan the person can 
 {"format": "studyplan/v1",
  "plan": {"title": "D550 Ethics for Accountants", "course": "WGU D550",
   "start": "2026-10-20", "exam": "2026-11-10", "studyDays": [1,2,3,4,5,6], "load": "standard",
-  "decks": ["D550 Ethics for Accountants: Practice Exam 2 (60 Questions)"],
+  "decks": ["D550 Ethics for Accountants: Practice Exam 2 (80 Questions)"],
   "lessons": [{"title": "Mintz Ch. 3: Organizational Ethics and Corporate Governance", "detail": "eBook p. 102"}],
   "milestones": [{"title": "Take the pre-assessment", "date": "2026-11-02"}],
   "days": [
    {"date": "2026-10-20", "items": [
      {"type": "lesson", "title": "Mintz Ch. 3: Organizational Ethics and Corporate Governance", "detail": "eBook p. 102", "url": ""},
-     {"type": "practice", "deck": "D550 Ethics for Accountants: Practice Exam 2 (60 Questions)", "topic": "Ch. 3 Organizational Ethics & Governance", "count": 20}]},
+     {"type": "practice", "deck": "D550 Ethics for Accountants: Practice Exam 2 (80 Questions)", "topic": "Ch. 3 Organizational Ethics & Governance", "count": 20}]},
    {"date": "2026-11-09", "items": [{"type": "weak", "deck": "…", "count": 20}, {"type": "flash", "deck": "…"}]},
    {"date": "2026-11-10", "items": [{"type": "milestone", "title": "🎯 Exam day: WGU D550"}]}]}}
 ```
